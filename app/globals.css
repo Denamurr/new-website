@@ -449,7 +449,7 @@ body {
 
   /* Ticket: question and answers fit closer to one screen */
   .pm-issue-body { padding: 16px 16px 18px !important; }
-  .pm-issue-q { font-size: 20px !important; }
+  .pm-issue-q { font-size: 19px !important; }
   .pm-issue-ask { margin: 18px 0 10px !important; }
   .pm-game-opt { padding: 11px 14px !important; margin-bottom: 8px !important; }
   .pm-result { padding: 22px 20px 16px !important; }

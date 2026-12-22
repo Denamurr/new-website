@@ -229,7 +229,7 @@ function IssueCard({ card, onChoice, chosen, onContinue, continueLabel }) {
 
       {/* Issue body */}
       <div className="pm-issue-body" style={{ padding: '22px 24px 26px' }}>
-        <p className="pm-issue-q" style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 27, lineHeight: 1.28, letterSpacing: '.012em', margin: 0, color: '#172b4d' }}>
+        <p className="pm-issue-q" style={{ fontFamily: '"Ubuntu", sans-serif', fontWeight: 500, fontSize: 24, lineHeight: 1.38, margin: 0, color: '#172b4d' }}>
           {card.scenario.replace(/\s*What do you do\?$/i, '')}
         </p>
 
