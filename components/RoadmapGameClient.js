@@ -620,7 +620,7 @@ function IntroScreen({ onStart }) {
         {/* Instructions */}
         <div style={{ fontFamily: '"Impact", "Anton", sans-serif', fontSize: 22, lineHeight: 1.35, fontWeight: 400, letterSpacing: '.02em', color: '#172b4d', margin: '34px 0 20px' }}>
           THE GOAL:
-          <ul style={{ fontFamily: '"Oswald", sans-serif', fontSize: 21, letterSpacing: '.02em', listStyle: 'none', margin: '8px 0 0', padding: '0 0 0 28px', display: 'grid', gap: 5 }}>
+          <ul style={{ fontFamily: '"Ubuntu", sans-serif', fontSize: 17, letterSpacing: '.03em', textTransform: 'uppercase', listStyle: 'none', margin: '8px 0 0', padding: '0 0 0 28px', display: 'grid', gap: 5 }}>
             <li>Ship <Goal color="#6554c0" end=".">on time</Goal></li>
             <li>Keep the team <Goal color="#00875a" end=".">motivated</Goal></li>
             <li>Keep stakeholders&rsquo; <Goal color="#0b75b0" end=".">trust</Goal></li>
