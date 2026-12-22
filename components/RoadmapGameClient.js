@@ -588,9 +588,6 @@ function Goal({ color, end = '', children }) {
   return (
     <span style={{ whiteSpace: 'nowrap' }}>
       <span style={{ color }}>{children}</span>{end}
-      <svg viewBox="0 0 16 16" aria-hidden="true" style={{ display: 'inline', width: '.85em', height: '.85em', marginLeft: '.3em', verticalAlign: '-.06em' }}>
-        <path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="#de350b" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
     </span>
   )
 }
