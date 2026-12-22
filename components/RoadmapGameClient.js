@@ -602,7 +602,7 @@ function IntroScreen({ onStart }) {
         {/* Hero row */}
         <div className="pm-intro-hero" style={{ display: 'flex', gap: 30, alignItems: 'flex-start' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 700, fontSize: 12, letterSpacing: '.16em', textTransform: 'uppercase', color: '#d13b78' }}>A realistic PM decision game</div>
+            <div style={{ fontWeight: 700, fontSize: 12, letterSpacing: '.08em', textTransform: 'uppercase', color: '#d13b78' }}>A product management game with no right answers.</div>
             <h1 style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 700, fontSize: 'clamp(34px,6vw,56px)', lineHeight: 1.04, letterSpacing: '.005em', textTransform: 'uppercase', margin: '12px 0 0', color: '#172b4d' }}>What Kind of Product Manager Are You?</h1>
           </div>
         {/* Tilted ticket badge */}
