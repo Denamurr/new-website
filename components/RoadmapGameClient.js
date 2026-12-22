@@ -277,28 +277,22 @@ function IssueCard({ card, onChoice, chosen, onContinue, continueLabel }) {
         {/* Resolved modal */}
         {chosen && (
           <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(9,30,66,.5)', animation: 'gameRev .2s ease' }}>
-            <div style={{ background: '#fff', borderRadius: 8, boxShadow: '0 8px 32px rgba(9,30,66,.3)', padding: '32px 36px', maxWidth: 480, width: '90%', textAlign: 'center' }}>
-              <div style={{ background: '#f4f5f7', borderRadius: 6, padding: '18px 20px', marginBottom: 20 }}>
-                <p style={{ fontSize: 18, lineHeight: 1.6, color: '#172b4d', margin: 0, fontFamily: '"Droid Sans", sans-serif' }}>{chosen.consequence}</p>
-              </div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', marginBottom: 20 }}>
-                {Object.entries(chosen.effects).map(([k, v]) => {
-                  const cfg = STATS_CONFIG.find(s => s.key === k)
-                  const clamped = Math.max(-1, Math.min(1, v))
-                  return (
-                    <span key={k} style={{ fontSize: 14, fontWeight: 700, padding: '4px 10px', borderRadius: 3, background: clamped > 0 ? '#e3fcef' : '#ffebe6', color: clamped > 0 ? '#00875a' : '#de350b', fontFamily: '"Droid Sans", sans-serif' }}>
-                      {cfg?.label} {clamped > 0 ? `+${clamped}` : clamped}
+            <div className="pm-result" style={{ background: '#fff', borderRadius: 8, boxShadow: '0 8px 32px rgba(9,30,66,.3)', padding: '28px 32px 22px', maxWidth: 520, width: '90%', textAlign: 'left', fontFamily: '"Droid Sans", sans-serif' }}>
+              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#00875a' }}>✓ Resolved</div>
+              <p className="pm-result-text" style={{ fontSize: 23, lineHeight: 1.45, color: '#172b4d', margin: '12px 0 26px' }}>{chosen.consequence}</p>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, borderTop: '1px solid #ebecf0', paddingTop: 16 }}>
+                <div style={{ display: 'flex', gap: 14 }}>
+                  {Object.entries(chosen.effects).map(([k, v]) => (
+                    <span key={k} style={{ fontSize: 14, fontWeight: 700, color: v > 0 ? '#00875a' : '#de350b' }}>
+                      {STATS_CONFIG.find(c => c.key === k)?.label} {v > 0 ? `+${v}` : v}
                     </span>
-                  )
-                })}
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: '#fff', background: '#00875a', padding: '10px 14px', borderRadius: 4, fontFamily: '"Droid Sans", sans-serif' }}>✓ Resolved</div>
+                  ))}
+                </div>
                 <button
                   onClick={onContinue}
-                  style={{ background: '#0052cc', color: '#fff', border: 'none', borderRadius: 4, fontFamily: '"Droid Sans", sans-serif', fontSize: 14, fontWeight: 600, padding: '10px 22px', cursor: 'pointer' }}
-                  onMouseEnter={e => { e.currentTarget.style.background = '#0065ff' }}
-                  onMouseLeave={e => { e.currentTarget.style.background = '#0052cc' }}
+                  style={{ background: '#fff', color: '#42526e', border: '1px solid #c1c7d0', borderRadius: 4, fontSize: 14, fontWeight: 600, padding: '9px 16px', cursor: 'pointer', fontFamily: 'inherit' }}
+                  onMouseEnter={e => { e.currentTarget.style.background = '#f4f5f7' }}
+                  onMouseLeave={e => { e.currentTarget.style.background = '#fff' }}
                 >{continueLabel ?? '← Back to jira'}</button>
               </div>
             </div>
