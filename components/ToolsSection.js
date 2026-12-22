@@ -6,7 +6,7 @@ const tools = [
     href: '/tools/pm-personality-game',
     title: 'What Kind of Product Manager Are You?',
     label: 'Interactive',
-    description: 'You have 5 sprints (15 questions) to ship a product. Watch scope creep, team morale, trust, the code, and product quality.',
+    description: 'A product management game where every answer is also a trap.',
     image: null,
     gradient: 'linear-gradient(135deg, #0f2b1f 0%, #1a4a32 50%, #0a1f17 100%)',
     icon: '🎮',

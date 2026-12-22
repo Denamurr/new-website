@@ -148,7 +148,7 @@ export default function Home() {
               <span className="tool-desc" style={{
                 fontFamily: '"Inter", sans-serif', fontSize: 15,
                 lineHeight: 1.5, maxWidth: '38ch', display: 'block'
-              }}>You have 5 sprints (15 questions) to ship a product. Watch scope creep, team morale, trust, the code, and product quality.</span>
+              }}>A product management game where every answer is also a trap.</span>
               <span style={{
                 marginTop: 18, fontFamily: '"Inter", sans-serif',
                 fontSize: 14, fontWeight: 600, display: 'inline-flex',

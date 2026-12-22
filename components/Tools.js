@@ -11,7 +11,7 @@ export default function Tools() {
     },
     {
       title: 'NEW: What Kind of Product Manager Are You?',
-      description: '5 sprints, 15 questions. Watch scope creep, morale, trust, the code, and product quality.',
+      description: 'A product management game where every answer is also a trap.',
       status: 'Live',
       icon: '🗺️',
       href: '/tools/pm-personality-game'
