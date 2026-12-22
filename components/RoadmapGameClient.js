@@ -584,6 +584,14 @@ function JiraBoard({ stageIdx, stageCards, doneSet, onCardClick }) {
 
 // ── IntroScreen ───────────────────────────────────────────────────────────────
 
+function Goal({ color, end = '', children }) {
+  return (
+    <span style={{ whiteSpace: 'nowrap' }}>
+      <span style={{ color }}>{children}</span>{end}
+    </span>
+  )
+}
+
 function IntroScreen({ onStart }) {
   const body = { fontSize: 17, lineHeight: 1.42, color: '#172b4d', margin: '12px 0 0' }
   return (
@@ -610,11 +618,11 @@ function IntroScreen({ onStart }) {
         <div style={{ fontFamily: '"Impact", "Anton", sans-serif', fontSize: 22, lineHeight: 1.35, fontWeight: 400, letterSpacing: '.02em', color: '#172b4d', margin: '34px 0 20px' }}>
           THE GOAL:
           <ul style={{ fontFamily: '"Ubuntu", sans-serif', fontSize: 17, letterSpacing: '.03em', textTransform: 'uppercase', listStyle: 'none', margin: '8px 0 0', padding: '0 0 0 28px', display: 'grid', gap: 5 }}>
-            <li style={{ color: '#6554c0' }}>Ship on time.</li>
-            <li style={{ color: '#00875a' }}>Keep the team motivated.</li>
-            <li style={{ color: '#0b75b0' }}>Keep stakeholders&rsquo; trust.</li>
-            <li style={{ color: '#b26200' }}>Launch something well built.</li>
-            <li style={{ color: '#d13b78' }}>Make it something people actually want.</li>
+            <li>Ship <Goal color="#6554c0" end=".">on time</Goal></li>
+            <li>Keep the team <Goal color="#00875a" end=".">motivated</Goal></li>
+            <li>Keep stakeholders&rsquo; <Goal color="#0b75b0" end=".">trust</Goal></li>
+            <li>Launch something <Goal color="#b26200" end=".">well built</Goal></li>
+            <li>Make it something people <Goal color="#d13b78" end=".">actually want</Goal></li>
           </ul>
         </div>
         <p style={body}>You have 5 sprints to get from discovery to launch. Your choices decide how it goes and what kind of PM you are.</p>
