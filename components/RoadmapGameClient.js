@@ -670,6 +670,54 @@ function SprintDoneScreen({ stage, onContinue, onRestart }) {
   )
 }
 
+// ── ShareButton ───────────────────────────────────────────────────────────────
+
+const GAME_URL = 'https://www.denamurr.com/tools/pm-personality-game'
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    const box = document.createElement('textarea')
+    box.value = text
+    box.style.position = 'fixed'
+    box.style.opacity = '0'
+    document.body.appendChild(box)
+    box.select()
+    const ok = document.execCommand('copy')
+    box.remove()
+    return ok
+  }
+}
+
+// Phones open the share sheet; computers copy the text.
+function ShareButton({ style, launch }) {
+  const [label, setLabel] = useState('Share my result')
+
+  async function handleShare() {
+    const text = `I got ${style}. My launch: ${launch}.\n\nWhat kind of product manager are you?`
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({ text, url: GAME_URL })
+        return
+      } catch (e) {
+        if (e.name === 'AbortError') return
+      }
+    }
+    setLabel(await copyText(`${text}\n${GAME_URL}`) ? 'Copied. Paste it anywhere.' : 'Could not copy')
+    setTimeout(() => setLabel('Share my result'), 3000)
+  }
+
+  return (
+    <button
+      onClick={handleShare}
+      aria-live="polite"
+      style={{ marginTop: 20, background: '#fff', color: '#b02f66', border: 'none', borderRadius: 6, fontFamily: '"Droid Sans", sans-serif', fontWeight: 700, fontSize: 15, padding: '12px 22px', cursor: 'pointer' }}
+    >{label}</button>
+  )
+}
+
 // ── OutcomeScreen ─────────────────────────────────────────────────────────────
 
 function OutcomeScreen({ stats, sequence, onRestart }) {
@@ -694,6 +742,7 @@ function OutcomeScreen({ stats, sequence, onRestart }) {
           <div style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 700, fontSize: 12, letterSpacing: '.14em', textTransform: 'uppercase', opacity: .88 }}>Your PM Style</div>
           <h1 style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 700, fontSize: 'clamp(36px,7.5vw,52px)', lineHeight: 1, letterSpacing: '.01em', textTransform: 'uppercase', margin: '8px 0 0' }}>{pmStyle.title}</h1>
           <p style={{ fontSize: 15, lineHeight: 1.6, marginTop: 14, opacity: .96, maxWidth: '52ch' }}>{pmStyle.desc}</p>
+          <ShareButton style={pmStyle.title} launch={name} />
         </div>
 
         {/* Verdict */}
