@@ -22,3 +22,5 @@ This is a **Next.js 16 personal portfolio site** with static export (`output: 'e
 **Static export constraint:** Because `output: 'export'` is set, dynamic server features (middleware, API routes, ISR) are not available. All data fetching must happen at build time.
 
 **Tools section:** `components/Tools.js` contains a static array of PM tools — currently placeholders. When tools are built out, they'll likely need new routes under `app/`.
+
+**PM game:** The game at `/tools/pm-personality-game` lives in `components/RoadmapGameClient.js`; its ticket text and scoring live in `data/pm-game-cards.js`. That text is Dena's own writing. Never rewrite or regenerate it as part of other work; change only the lines she asks for.
