@@ -22,10 +22,10 @@ const LEGENDARY_CARDS = [
     title: 'The CEO Discovers AI',
     body: 'i listened to this podcast this weekend about AI. It sounds like the future. We should add AI to this.',
     choices: [
-      { label: "Add an AI feature immediately",         desc: "'Great idea -- we've actually been thinking about this.'",      effects: { scope: -1 },   consequence: "It's on the roadmap. Nobody knows what the AI feature actually does yet. Including the CEO." },
-      { label: "Ask what problem it solves",            desc: "Try to connect the idea to an actual user need.",               effects: { quality: 1 },             consequence: "Smart question. Wrong room. The CEO is now describing a problem that doesn't exist." },
-      { label: 'Create an "AI strategy task force"',    desc: "Form a group dedicated to thinking about AI.",                  effects: { morale: -1 },              consequence: "A task force. The team knows what task forces produce. Spoiler: it's another meeting." },
-      { label: 'Add "AI" to the roadmap slide',         desc: "Update the deck. Problem solved.",                              effects: { trust: 1 },  consequence: "The slide now says AI. Nothing else has changed. The CEO is satisfied." },
+      { label: "Add an AI feature immediately.",         desc: "'Great idea -- we've actually been thinking about this.'",      effects: { scope: -1 },   consequence: "It's on the roadmap. Nobody knows what the AI feature actually does yet. Including the CEO." },
+      { label: "Ask what problem it solves.",            desc: "Try to connect the idea to an actual user need.",               effects: { quality: 1 },             consequence: "Smart question. Wrong room. The CEO is now describing a problem that doesn't exist." },
+      { label: 'Create an "AI strategy task force".',    desc: "Form a group dedicated to thinking about AI.",                  effects: { morale: -1 },              consequence: "A task force. The team knows what task forces produce. Spoiler: it's another meeting." },
+      { label: 'Add "AI" to the roadmap slide.',         desc: "Update the deck. Problem solved.",                              effects: { trust: 1 },  consequence: "The slide now says AI. Nothing else has changed. The CEO is satisfied." },
     ],
   },
   {
@@ -33,9 +33,9 @@ const LEGENDARY_CARDS = [
     title: 'The All-Hands Reorg',
     body: 'hey quick heads up - restructuring announcement going out tomorrow. your team is moving under Infrastructure now. no changes to your roadmap tho :)',
     choices: [
-      { label: "Absorb it and move forward",           desc: "React with a thumbs up and pretend this won't affect anything.",  effects: { trust: 1 },             consequence: "You stayed calm. The new infra lead already has opinions about your backlog. Several of them." },
-      { label: "Schedule a team offsite immediately",  desc: "'Let's realign on priorities.'",                                  effects: { morale: 1 },             consequence: "Team loves it. Roadmap loses a week. They think it was worth it. You're not sure." },
-      { label: "Ask for clarity before committing",    desc: "Find out what 'no changes' actually means.",                      effects: { scope: 1 },              consequence: "Reasonable. Respected. You know 'no changes to your roadmap' is aspirational, not operational." },
+      { label: "Absorb it and move forward.",           desc: "React with a thumbs up and pretend this won't affect anything.",  effects: { trust: 1 },             consequence: "You stayed calm. The new infra lead already has opinions about your backlog. Several of them." },
+      { label: "Schedule a team offsite immediately.",  desc: "'Let's realign on priorities.'",                                  effects: { morale: 1 },             consequence: "Team loves it. Roadmap loses a week. They think it was worth it. You're not sure." },
+      { label: "Ask for clarity before committing.",    desc: "Find out what 'no changes' actually means.",                      effects: { scope: 1 },              consequence: "Reasonable. Respected. You know 'no changes to your roadmap' is aspirational, not operational." },
     ],
   },
 ]
@@ -233,7 +233,7 @@ function IssueCard({ card, onChoice, chosen, onContinue, continueLabel }) {
           {card.scenario.replace(/\s*What do you do\?$/i, '')}
         </p>
 
-        <div className="pm-issue-ask" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#6b778c', margin: '34px 0 14px', fontFamily: '"Droid Sans", sans-serif' }}>
+        <div className="pm-issue-ask" style={{ fontSize: 14, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#de350b', margin: '34px 0 14px', fontFamily: '"Droid Sans", sans-serif' }}>
           What do you do?
         </div>
 
@@ -264,7 +264,7 @@ function IssueCard({ card, onChoice, chosen, onContinue, continueLabel }) {
                   {choice.label}
                 </div>
                 {!isOther && (
-                  <div className="pm-opt-desc" style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 400, fontStyle: 'italic', fontSize: 16.5, color: '#172b4d', lineHeight: 1.5, marginTop: 7 }}>{choice.desc}</div>
+                  <div className="pm-opt-desc" style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 400, fontStyle: 'italic', fontSize: 16.5, color: '#172b4d', lineHeight: 1.5, marginTop: 11 }}>{choice.desc}</div>
                 )}
                 {!chosen && (
                   <span className="pm-opt-arrow" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%) translateX(-4px)', color: '#0065ff', fontSize: 17, opacity: 0, transition: 'opacity .15s, transform .15s', pointerEvents: 'none' }}>→</span>
@@ -429,7 +429,7 @@ function SlackModal({ card, onChoice, chosen, onContinue }) {
                         style={{ padding: '10px 12px', borderRadius: 4, cursor: 'pointer', marginBottom: 4, borderLeft: '3px solid transparent', fontFamily: '"Lato", sans-serif' }}
                       >
                         <div style={{ fontWeight: 700, fontSize: 13, color: '#1d1c1d', fontFamily: '"Droid Sans", sans-serif' }}>{choice.label}</div>
-                        <div style={{ fontSize: 13, color: '#4a4a4a', marginTop: 2, lineHeight: 1.4, fontFamily: '"Droid Sans", sans-serif' }}>{choice.desc}</div>
+                        <div style={{ fontSize: 13, color: '#4a4a4a', marginTop: 6, lineHeight: 1.4, fontFamily: '"Droid Sans", sans-serif' }}>{choice.desc}</div>
                       </div>
                     ))}
                   </>
