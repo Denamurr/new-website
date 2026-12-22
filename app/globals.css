@@ -454,5 +454,6 @@ body {
   .pm-game-opt { padding: 11px 14px !important; margin-bottom: 8px !important; }
   .pm-result { padding: 22px 20px 16px !important; }
   .pm-result-text { font-size: 20px !important; }
+  .pm-opt-title { font-size: 17px !important; }
   .pm-opt-desc { font-size: 14.5px !important; line-height: 1.4 !important; margin-top: 7px !important; }
 }

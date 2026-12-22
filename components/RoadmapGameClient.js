@@ -260,7 +260,7 @@ function IssueCard({ card, onChoice, chosen, onContinue, continueLabel }) {
                   transition: 'padding .2s',
                 }}
               >
-                <div style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 700, fontSize: 15.5, lineHeight: 1.3, color: '#172b4d' }}>
+                <div className="pm-opt-title" style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 700, fontSize: 19, lineHeight: 1.3, color: '#172b4d' }}>
                   {choice.label}
                 </div>
                 {!isOther && (
@@ -428,7 +428,7 @@ function SlackModal({ card, onChoice, chosen, onContinue }) {
                         onClick={() => onChoice(choice, i)}
                         style={{ padding: '10px 12px', borderRadius: 4, cursor: 'pointer', marginBottom: 4, borderLeft: '3px solid transparent', fontFamily: '"Lato", sans-serif' }}
                       >
-                        <div style={{ fontWeight: 700, fontSize: 13, color: '#1d1c1d', fontFamily: '"Droid Sans", sans-serif' }}>{choice.label}</div>
+                        <div style={{ fontWeight: 700, fontSize: 15, color: '#1d1c1d', fontFamily: '"Droid Sans", sans-serif' }}>{choice.label}</div>
                         <div style={{ fontSize: 13, color: '#4a4a4a', marginTop: 6, lineHeight: 1.4, fontFamily: '"Droid Sans", sans-serif' }}>{choice.desc}</div>
                       </div>
                     ))}
