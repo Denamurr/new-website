@@ -618,13 +618,16 @@ function IntroScreen({ onStart }) {
         </div>
 
         {/* Instructions */}
-        <p style={{ fontSize: 21, lineHeight: 1.4, fontWeight: 500, color: '#172b4d', margin: '34px 0 0' }}>
-          The Goal: Ship <Goal color="#6554c0" end=".">on time</Goal>{' '}
-          Keep the team <Goal color="#00875a" end=".">motivated</Goal>{' '}
-          Keep stakeholders&rsquo; <Goal color="#0b75b0" end=".">trust</Goal>{' '}
-          Launch something <Goal color="#b26200">well built</Goal>{' '}
-          that people <Goal color="#d13b78" end=".">actually want</Goal>
-        </p>
+        <div style={{ fontSize: 21, lineHeight: 1.4, fontWeight: 500, color: '#172b4d', margin: '34px 0 20px' }}>
+          The Goal:
+          <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: 0, display: 'grid', gap: 5 }}>
+            <li>Ship <Goal color="#6554c0" end=".">on time</Goal></li>
+            <li>Keep the team <Goal color="#00875a" end=".">motivated</Goal></li>
+            <li>Keep stakeholders&rsquo; <Goal color="#0b75b0" end=".">trust</Goal></li>
+            <li>Launch something <Goal color="#b26200" end=".">well built</Goal></li>
+            <li>Make it something people <Goal color="#d13b78" end=".">actually want</Goal></li>
+          </ul>
+        </div>
         <p style={body}>You have 5 sprints to get from discovery to launch. Your choices decide how it goes and what kind of PM you are.</p>
         <p style={body}>Remember, every choice is a tradeoff. And watch out for urgent Slack messages.</p>
 
