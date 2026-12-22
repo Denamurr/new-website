@@ -434,25 +434,24 @@ function SlackModal({ card, onChoice, chosen, onContinue }) {
                     ))}
                   </>
                 ) : (
-                  <div style={{ marginTop: 14, padding: '14px 16px', background: '#e3fcef', border: '1px solid #abf5d1', borderRadius: 6, animation: 'gameRev .35s cubic-bezier(.2,.8,.2,1)' }}>
-                    <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#fff', background: '#00875a', padding: '3px 9px', borderRadius: 3, fontFamily: '"Lato", sans-serif' }}>Result</span>
-                    <p style={{ fontSize: 14, lineHeight: 1.5, color: '#172b4d', margin: '10px 0 0', fontFamily: '"Lato", sans-serif' }}>{chosen.consequence}</p>
-                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 12 }}>
-                      {Object.entries(chosen.effects).map(([k, v]) => {
-                        const cfg = STATS_CONFIG.find(s => s.key === k)
-                        return cfg ? (
-                          <span key={k} style={{ fontSize: 11, fontWeight: 700, padding: '3px 9px', borderRadius: 3, background: v > 0 ? '#e3fcef' : '#ffebe6', color: v > 0 ? '#00875a' : '#de350b', fontFamily: '"Lato", sans-serif' }}>
-                            {cfg.label} {v > 0 ? `+${v}` : v}
-                          </span>
-                        ) : null
-                      })}
+                  <div style={{ marginTop: 18, animation: 'gameRev .35s cubic-bezier(.2,.8,.2,1)', fontFamily: '"Lato", sans-serif' }}>
+                    <div style={{ borderLeft: '3px solid #00875a', paddingLeft: 14 }}>
+                      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#00875a' }}>Result</div>
+                      <p style={{ fontSize: 18, lineHeight: 1.45, color: '#172b4d', margin: '6px 0 0' }}>{chosen.consequence}</p>
                     </div>
-                    <div style={{ marginTop: 14, display: 'flex', justifyContent: 'flex-end' }}>
+                    <div style={{ marginTop: 36, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderTop: '1px solid #e8e8e8', paddingTop: 14 }}>
+                      <div style={{ display: 'flex', gap: 14 }}>
+                        {Object.entries(chosen.effects).map(([k, v]) => (
+                          <span key={k} style={{ fontSize: 14, fontWeight: 700, color: v > 0 ? '#00875a' : '#de350b' }}>
+                            {STATS_CONFIG.find(c => c.key === k)?.label} {v > 0 ? `+${v}` : v}
+                          </span>
+                        ))}
+                      </div>
                       <button
                         onClick={onContinue}
-                        style={{ background: '#0052cc', color: '#fff', border: 'none', borderRadius: 4, fontFamily: '"Lato", sans-serif', fontSize: 13, fontWeight: 700, padding: '8px 16px', cursor: 'pointer' }}
-                        onMouseEnter={e => { e.currentTarget.style.background = '#0065ff' }}
-                        onMouseLeave={e => { e.currentTarget.style.background = '#0052cc' }}
+                        style={{ background: '#fff', color: '#42526e', border: '1px solid #c1c7d0', borderRadius: 4, fontFamily: 'inherit', fontSize: 14, fontWeight: 700, padding: '9px 16px', cursor: 'pointer' }}
+                        onMouseEnter={e => { e.currentTarget.style.background = '#f4f5f7' }}
+                        onMouseLeave={e => { e.currentTarget.style.background = '#fff' }}
                       >Continue →</button>
                     </div>
                   </div>
