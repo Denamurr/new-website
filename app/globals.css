@@ -438,6 +438,9 @@ body {
   .pm-stat-row span { font-size: 12px !important; }
   .pm-stat-bar { height: 5px !important; margin-top: 4px !important; }
   .pm-stat-delta { display: none; }
+  .pm-steps li { flex: 1 1 28px !important; white-space: nowrap; }
+  .pm-steps li:has(span:not(.pm-step-name)) { flex: 4 0 auto !important; }
+  .pm-step-name { display: none; }
 
   /* Slack pop-up: just the conversation, and it can scroll */
   .pm-slack-scroll { padding: 108px 12px 16px !important; }

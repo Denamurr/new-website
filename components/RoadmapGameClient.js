@@ -1,7 +1,7 @@
 'use client'
 import { useState, useLayoutEffect } from 'react'
 import Link from 'next/link'
-import { STAGE_POOLS } from '../data/pm-game-cards'
+import { STAGE_POOLS, SPRINT_ENDINGS } from '../data/pm-game-cards'
 
 const STATS_CONFIG = [
   { key: 'scope', label: 'Scope', color: 'bg-violet-500' },
@@ -633,7 +633,38 @@ function IntroScreen({ onStart }) {
           onClick={onStart}
           className="pm-start-btn"
           style={{ marginTop: 34, fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 19, letterSpacing: '.03em', textTransform: 'uppercase', background: '#ec5a8f', color: '#fff', border: 'none', borderRadius: 8, padding: '15px 40px', cursor: 'pointer', boxShadow: '0 4px 0 #c8407a' }}
-        >Start Sprint 1</button>
+        >Start Sprint 1: Discovery</button>
+      </div>
+    </div>
+  )
+}
+
+// ── SprintDoneScreen ──────────────────────────────────────────────────────────
+
+function SprintDoneScreen({ stage, onContinue, onRestart }) {
+  const { title, line, button } = SPRINT_ENDINGS[stage]
+  return (
+    <div style={{ background: '#f4f5f7', minHeight: '100vh', fontFamily: '"Ubuntu", sans-serif' }}>
+      <GameNav crumb={title} dayLabel={`Sprint ${stage + 1} of 5`} onRestart={onRestart} />
+      <div style={{ maxWidth: 760, margin: '0 auto', padding: '44px 24px 70px' }}>
+        <ol className="pm-steps" style={{ display: 'flex', gap: 8, listStyle: 'none', margin: 0, padding: 0 }}>
+          {STAGES.map((name, i) => {
+            const done = i <= stage
+            const next = i === stage + 1
+            return (
+              <li key={name} style={{ flex: 1, minWidth: 0, borderTop: `4px solid ${done ? '#00875a' : next ? '#ec5a8f' : '#dfe1e6'}`, paddingTop: 8, fontSize: 13, fontWeight: next ? 700 : 400, color: done ? '#00875a' : next ? '#172b4d' : '#6b778c' }}>
+                <span className={next ? undefined : 'pm-step-name'}>{name}</span>{done && ' ✓'}
+              </li>
+            )
+          })}
+        </ol>
+        <h1 style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 700, fontSize: 'clamp(34px,6vw,56px)', lineHeight: 1.04, textTransform: 'uppercase', margin: '48px 0 0', color: '#172b4d' }}>{title}</h1>
+        <p style={{ fontSize: 21, lineHeight: 1.4, color: '#172b4d', margin: '16px 0 0' }}>{line}</p>
+        <button
+          onClick={onContinue}
+          className="pm-start-btn"
+          style={{ marginTop: 34, fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 19, letterSpacing: '.03em', textTransform: 'uppercase', background: '#ec5a8f', color: '#fff', border: 'none', borderRadius: 8, padding: '15px 32px', cursor: 'pointer', boxShadow: '0 4px 0 #c8407a' }}
+        >{button}</button>
       </div>
     </div>
   )
@@ -744,14 +775,17 @@ export default function RoadmapGameClient() {
   const [answers,   setAnswers]             = useState({})  // seqIdx -> { effects, consequence, index }
   const [sequence,  setSequence]            = useState([])
   const [pendingLegendary, setPendingLeg]   = useState(null)
+  const [sprintDone, setSprintDone]         = useState(null)  // stage index just finished
 
   // Every screen change starts at the top (otherwise the old scroll position carries over)
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [gameState, viewMode, activeIdx])
+  }, [gameState, viewMode, activeIdx, sprintDone])
 
   // First stage that still has unresolved cards
+  // (while a Slack message is up, keep showing the sprint that was just finished)
   const currentStage = (() => {
+    if (pendingLegendary) return pendingLegendary.stage
     if (!sequence.length) return 0
     for (let s = 0; s <= 4; s++) {
       if (sequence.some((c, i) => c.type === 'stage' && c.stage === s && !doneSet.has(i))) return s
@@ -776,6 +810,7 @@ export default function RoadmapGameClient() {
     setActiveIdx(null)
     setViewMode('board')
     setPendingLeg(null)
+    setSprintDone(null)
     setGameState('playing')
   }
 
@@ -818,10 +853,8 @@ export default function RoadmapGameClient() {
 
     if (stageComplete) {
       const leg = sequence.find(c => c.type === 'legendary' && c.stage === stage)
-      if (leg) { setPendingLeg(leg); return }
-      if (sequence.every((c, i) => c.type !== 'stage' || newDone.has(i))) {
-        setGameState('outcome')
-      }
+      if (leg) setPendingLeg(leg)
+      else setSprintDone(stage)
     }
   }
 
@@ -831,11 +864,14 @@ export default function RoadmapGameClient() {
   }
 
   function handleLegendaryContinue() {
+    setSprintDone(pendingLegendary.stage)
     setPendingLeg(null)
     setChosen(null)
-    if (sequence.every((c, i) => c.type !== 'stage' || doneSet.has(i))) {
-      setGameState('outcome')
-    }
+  }
+
+  function handleNextSprint() {
+    if (sprintDone === STAGES.length - 1) setGameState('outcome')
+    setSprintDone(null)
   }
 
   function handleRestart() {
@@ -848,6 +884,7 @@ export default function RoadmapGameClient() {
     setAnswers({})
     setSequence([])
     setPendingLeg(null)
+    setSprintDone(null)
   }
 
   if (gameState === 'outcome') {
@@ -856,6 +893,10 @@ export default function RoadmapGameClient() {
 
   if (gameState === 'intro') {
     return <IntroScreen onStart={handleStart} />
+  }
+
+  if (sprintDone !== null) {
+    return <SprintDoneScreen stage={sprintDone} onContinue={handleNextSprint} onRestart={handleRestart} />
   }
 
   // ── Card view ──────────────────────────────────────────────────────────────

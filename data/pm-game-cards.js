@@ -1186,3 +1186,12 @@ export const STAGE_POOLS = {
     },
   ],
 }
+
+// Shown after each sprint, in order.
+export const SPRINT_ENDINGS = [
+  { title: 'Discovery complete',   line: 'You talked to users. Now decide how much of that to ignore.', button: 'Start Sprint 2: Strategy' },
+  { title: 'Strategy complete',    line: 'Everyone is aligned. Nobody has asked on what.',              button: 'Start Sprint 3: Design' },
+  { title: 'Design complete',      line: 'The mockups are beautiful. Engineering has seen them.',       button: 'Start Sprint 4: Development' },
+  { title: 'Development complete', line: "It works on Ethan's laptop.",                                 button: 'Start Sprint 5: Testing' },
+  { title: 'Testing complete',     line: 'All known bugs are now known issues.',                        button: 'See how the launch went' },
+]
