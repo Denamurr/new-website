@@ -618,9 +618,9 @@ function IntroScreen({ onStart }) {
         </div>
 
         {/* Instructions */}
-        <div style={{ fontSize: 21, lineHeight: 1.4, fontWeight: 500, color: '#172b4d', margin: '34px 0 20px' }}>
-          The Goal:
-          <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: 0, display: 'grid', gap: 5 }}>
+        <div style={{ fontFamily: '"Impact", "Anton", sans-serif', fontSize: 22, lineHeight: 1.35, fontWeight: 400, letterSpacing: '.02em', color: '#172b4d', margin: '34px 0 20px' }}>
+          THE GOAL:
+          <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: '0 0 0 28px', display: 'grid', gap: 5 }}>
             <li>Ship <Goal color="#6554c0" end=".">on time</Goal></li>
             <li>Keep the team <Goal color="#00875a" end=".">motivated</Goal></li>
             <li>Keep stakeholders&rsquo; <Goal color="#0b75b0" end=".">trust</Goal></li>
