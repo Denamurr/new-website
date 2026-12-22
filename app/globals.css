@@ -418,4 +418,36 @@ body {
   .pm-how-grid { grid-template-columns: 1fr !important; }
   .pm-stats-grid { grid-template-columns: 1fr !important; }
   .pm-board-grid { grid-template-columns: 1fr !important; }
+  .pm-game-wrap { padding: 0 16px 40px !important; gap: 18px !important; }
+  .pm-game-wrap > * { min-width: 0; }
+  .pm-col-empty { display: none; }
+
+  /* Nav: brand (or back link), sprint, restart */
+  .pm-nav { padding: 0 16px !important; gap: 10px !important; white-space: nowrap; }
+  .pm-nav-avatar, .pm-nav-crumbs:not(.pm-nav-has-back), .pm-nav-has-back > :not(button) { display: none !important; }
+  .pm-nav:has(.pm-nav-has-back) .pm-nav-brand { display: none; }
+
+  /* Stats: one compact strip pinned under the nav */
+  .pm-game-wrap > .pm-stat-rail {
+    order: -1; position: sticky !important; top: 48px !important; z-index: 5;
+    display: flex; gap: 10px; margin: 0 -16px; padding: 8px 16px 10px !important;
+    border-width: 0 0 1px !important; border-radius: 0 !important;
+  }
+  .pm-stat-head { display: none; }
+  .pm-stat { flex: 1; min-width: 0; padding: 0 !important; border-top: 0 !important; }
+  .pm-stat-row span { font-size: 12px !important; }
+  .pm-stat-bar { height: 5px !important; margin-top: 4px !important; }
+  .pm-stat-delta { display: none; }
+
+  /* Slack pop-up: just the conversation, and it can scroll */
+  .pm-slack-scroll { padding: 108px 12px 16px !important; }
+  .pm-slack-body { min-height: 0 !important; }
+  .pm-slack-side, .pm-slack-composer { display: none !important; }
+
+  /* Ticket: question and answers fit closer to one screen */
+  .pm-issue-body { padding: 16px 16px 18px !important; }
+  .pm-issue-q { font-size: 20px !important; }
+  .pm-issue-ask { margin: 18px 0 10px !important; }
+  .pm-game-opt { padding: 11px 14px !important; margin-bottom: 8px !important; }
+  .pm-opt-desc { font-size: 14.5px !important; line-height: 1.4 !important; margin-top: 3px !important; }
 }

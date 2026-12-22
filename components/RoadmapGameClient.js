@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useLayoutEffect } from 'react'
 import Link from 'next/link'
 
 const STATS_CONFIG = [
@@ -597,11 +597,11 @@ const TIER_COLORS = ['#de350b', '#ff991f', '#ffab00', '#0052cc', '#00875a']
 function GameNav({ crumb, dayLabel, onRestart, onBack }) {
   const nav = { background: '#fff', borderBottom: '1px solid #dfe1e6', display: 'flex', alignItems: 'center', gap: 14, padding: '0 20px', height: 48, position: 'sticky', top: 0, zIndex: 10 }
   return (
-    <div style={nav}>
-      <span style={{ fontFamily: '"Anton", sans-serif', fontSize: 17, letterSpacing: '-.01em' }}>
+    <div className="pm-nav" style={nav}>
+      <span className="pm-nav-brand" style={{ fontFamily: '"Anton", sans-serif', fontSize: 17, letterSpacing: '-.01em' }}>
         PM SURVIVAL<span style={{ color: '#ec5a8f' }}>.</span>
       </span>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 7, color: '#6b778c', fontSize: 13, fontFamily: '"Droid Sans", sans-serif' }}>
+      <div className={onBack ? 'pm-nav-crumbs pm-nav-has-back' : 'pm-nav-crumbs'} style={{ display: 'flex', alignItems: 'center', gap: 7, color: '#6b778c', fontSize: 13, fontFamily: '"Droid Sans", sans-serif' }}>
         <Link href="/" style={{ color: '#6b778c', textDecoration: 'none' }}>Home</Link>
         {onBack && (
           <>
@@ -617,12 +617,12 @@ function GameNav({ crumb, dayLabel, onRestart, onBack }) {
       </div>
       <div style={{ flex: 1 }} />
       {dayLabel && (
-        <span style={{ fontSize: 12, fontWeight: 600, color: '#fff', background: '#0052cc', padding: '5px 11px', borderRadius: 3, fontFamily: '"Droid Sans", sans-serif' }}>{dayLabel}</span>
+        <span className="pm-nav-day" style={{ fontSize: 12, fontWeight: 600, color: '#fff', background: '#0052cc', padding: '5px 11px', borderRadius: 3, fontFamily: '"Droid Sans", sans-serif' }}>{dayLabel}</span>
       )}
       {onRestart && (
         <button onClick={onRestart} style={{ fontSize: 12, color: '#6b778c', background: 'none', border: '1px solid #dfe1e6', borderRadius: 3, padding: '5px 10px', cursor: 'pointer', fontFamily: '"Droid Sans", sans-serif' }}>Restart</button>
       )}
-      <div style={{ width: 28, height: 28, borderRadius: 999, background: '#ec5a8f', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 12, fontFamily: '"Droid Sans", sans-serif' }}>DM</div>
+      <div className="pm-nav-avatar" style={{ width: 28, height: 28, borderRadius: 999, background: '#ec5a8f', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 12, fontFamily: '"Droid Sans", sans-serif' }}>DM</div>
     </div>
   )
 }
@@ -632,23 +632,23 @@ function GameNav({ crumb, dayLabel, onRestart, onBack }) {
 function StatRail({ stats, effects }) {
   return (
     <div className="pm-stat-rail" style={{ position: 'sticky', top: 70, background: '#fff', border: '1px solid #dfe1e6', borderRadius: 6, padding: '18px 18px 8px' }}>
-      <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#6b778c', fontFamily: '"Droid Sans", sans-serif' }}>Sprint Health</div>
-      <div style={{ fontSize: 12, color: '#6b778c', margin: '3px 0 14px', fontFamily: '"Droid Sans", sans-serif' }}>5 stats · start at 5 / 10</div>
+      <div className="pm-stat-head" style={{ fontSize: 12, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#6b778c', fontFamily: '"Droid Sans", sans-serif' }}>Sprint Health</div>
+      <div className="pm-stat-head" style={{ fontSize: 12, color: '#6b778c', margin: '3px 0 14px', fontFamily: '"Droid Sans", sans-serif' }}>5 stats · start at 5 / 10</div>
       {STATS_CONFIG.map(({ key, label }) => {
         const val = stats[key]
         const delta = effects?.[key]
         const color = STAT_COLORS[key]
         return (
-          <div key={key} style={{ padding: '13px 0', borderTop: '1px solid #ebecf0', position: 'relative' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+          <div key={key} className="pm-stat" style={{ padding: '13px 0', borderTop: '1px solid #ebecf0', position: 'relative' }}>
+            <div className="pm-stat-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <span style={{ fontSize: 13, fontWeight: 600, color: '#172b4d', fontFamily: '"Droid Sans", sans-serif' }}>{label}</span>
               <span style={{ fontSize: 15, fontWeight: 700, color: '#42526e', fontVariantNumeric: 'tabular-nums', fontFamily: '"Oswald", sans-serif' }}>{val}</span>
             </div>
-            <div style={{ height: 8, borderRadius: 4, background: '#ebecf0', marginTop: 8, overflow: 'hidden' }}>
+            <div className="pm-stat-bar" style={{ height: 8, borderRadius: 4, background: '#ebecf0', marginTop: 8, overflow: 'hidden' }}>
               <div style={{ height: '100%', borderRadius: 4, background: color, width: `${Math.min(val * 10, 100)}%`, transition: 'width .7s cubic-bezier(.2,.8,.2,1)' }} />
             </div>
             {delta != null && (
-              <span style={{ position: 'absolute', right: 0, top: 9, fontSize: 13, fontWeight: 700, color: delta > 0 ? '#00875a' : '#de350b', fontFamily: '"Droid Sans", sans-serif', animation: 'pmStatDelta 2s ease forwards' }}>
+              <span className="pm-stat-delta" style={{ position: 'absolute', right: 0, top: 9, fontSize: 13, fontWeight: 700, color: delta > 0 ? '#00875a' : '#de350b', fontFamily: '"Droid Sans", sans-serif', animation: 'pmStatDelta 2s ease forwards' }}>
                 {delta > 0 ? `+${delta}` : delta}
               </span>
             )}
@@ -674,12 +674,12 @@ function IssueCard({ card, onChoice, chosen, onContinue, continueLabel }) {
       </div>
 
       {/* Issue body */}
-      <div style={{ padding: '22px 24px 26px' }}>
-        <p style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 27, lineHeight: 1.28, letterSpacing: '.012em', margin: 0, color: '#172b4d' }}>
+      <div className="pm-issue-body" style={{ padding: '22px 24px 26px' }}>
+        <p className="pm-issue-q" style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 27, lineHeight: 1.28, letterSpacing: '.012em', margin: 0, color: '#172b4d' }}>
           {card.scenario.replace(/\s*What do you do\?$/i, '')}
         </p>
 
-        <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#6b778c', margin: '34px 0 14px', fontFamily: '"Droid Sans", sans-serif' }}>
+        <div className="pm-issue-ask" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#6b778c', margin: '34px 0 14px', fontFamily: '"Droid Sans", sans-serif' }}>
           What do you do?
         </div>
 
@@ -710,7 +710,7 @@ function IssueCard({ card, onChoice, chosen, onContinue, continueLabel }) {
                   {choice.label}
                 </div>
                 {!isOther && (
-                  <div style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 400, fontStyle: 'italic', fontSize: 16.5, color: '#172b4d', lineHeight: 1.5, marginTop: 7 }}>{choice.desc}</div>
+                  <div className="pm-opt-desc" style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 400, fontStyle: 'italic', fontSize: 16.5, color: '#172b4d', lineHeight: 1.5, marginTop: 7 }}>{choice.desc}</div>
                 )}
                 {!chosen && (
                   <span className="pm-opt-arrow" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%) translateX(-4px)', color: '#0065ff', fontSize: 17, opacity: 0, transition: 'opacity .15s, transform .15s', pointerEvents: 'none' }}>→</span>
@@ -808,16 +808,16 @@ function SlackModal({ card, onChoice, chosen, onContinue }) {
       </div>
 
       {/* Slack window */}
-      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '100px 24px 24px' }}>
-        <div style={{ width: '100%', maxWidth: 680, borderRadius: 10, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,.5)' }}>
+      <div className="pm-slack-scroll" style={{ position: 'absolute', inset: 0, display: 'flex', overflowY: 'auto', padding: '100px 24px 24px' }}>
+        <div style={{ margin: 'auto', width: '100%', maxWidth: 680, borderRadius: 10, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,.5)' }}>
           {/* Mac traffic lights */}
           <div style={{ background: '#1a1d21', display: 'flex', alignItems: 'center', gap: 6, padding: '10px 14px 8px' }}>
             {['#ff5f57', '#ffbd2e', '#28ca41'].map(c => <div key={c} style={{ width: 12, height: 12, borderRadius: '50%', background: c }} />)}
           </div>
 
-          <div style={{ display: 'flex', minHeight: 460 }}>
+          <div className="pm-slack-body" style={{ display: 'flex', minHeight: 460 }}>
             {/* Sidebar */}
-            <div style={{ width: 200, background: '#3f0e40', display: 'flex', flexDirection: 'column', padding: '8px 0', flexShrink: 0 }}>
+            <div className="pm-slack-side" style={{ width: 200, background: '#3f0e40', display: 'flex', flexDirection: 'column', padding: '8px 0', flexShrink: 0 }}>
               <div style={{ padding: '4px 12px 8px', fontFamily: '"Lato", sans-serif', fontWeight: 700, fontSize: 15, color: '#fff' }}>Acme Product Co</div>
               {['Home', 'DMs', 'Activity'].map(item => (
                 <div key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 20px', color: 'rgba(255,255,255,.5)', fontSize: 13, fontFamily: '"Lato", sans-serif' }}>
@@ -912,7 +912,7 @@ function SlackModal({ card, onChoice, chosen, onContinue }) {
               </div>
 
               {/* Composer */}
-              <div style={{ borderTop: '1px solid #e8e8e8', padding: '8px 12px' }}>
+              <div className="pm-slack-composer" style={{ borderTop: '1px solid #e8e8e8', padding: '8px 12px' }}>
                 <div style={{ border: '1px solid #ddd', borderRadius: 8, overflow: 'hidden' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderBottom: '1px solid #e8e8e8', background: '#f8f8f8' }}>
                     {['B', 'I', 'S'].map(f => <button key={f} style={{ fontSize: 12, color: '#616061', fontWeight: 700, width: 20, height: 20, background: 'none', border: 'none', cursor: 'pointer', fontFamily: '"Lato", sans-serif' }}>{f}</button>)}
@@ -995,7 +995,7 @@ function JiraBoard({ stageIdx, stageCards, doneSet, onCardClick }) {
 
       <div className="pm-board-grid">
         {COLUMNS.map(col => (
-          <div key={col.id}>
+          <div key={col.id} className={col.cards.length === 0 ? 'pm-col-empty' : undefined}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 9, padding: '0 2px' }}>
               <div style={{ width: 8, height: 8, borderRadius: 2, background: col.dotColor }} />
               <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b778c', fontFamily: '"Droid Sans", sans-serif' }}>
@@ -1037,81 +1037,56 @@ function JiraBoard({ stageIdx, stageCards, doneSet, onCardClick }) {
 
 // ── IntroScreen ───────────────────────────────────────────────────────────────
 
-function IntroScreen({ onStart }) {
+function Goal({ color, end = '', children }) {
   return (
-    <div style={{ background: '#f4f5f7', minHeight: '100vh', fontFamily: '"Droid Sans", sans-serif' }}>
+    <span style={{ whiteSpace: 'nowrap' }}>
+      <span style={{ color }}>{children}</span>{end}
+      <svg viewBox="0 0 16 16" aria-hidden="true" style={{ display: 'inline', width: '.85em', height: '.85em', marginLeft: '.3em', verticalAlign: '-.06em' }}>
+        <path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="#de350b" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  )
+}
+
+function IntroScreen({ onStart }) {
+  const body = { fontSize: 17, lineHeight: 1.42, color: '#172b4d', margin: '12px 0 0' }
+  return (
+    <div style={{ background: '#f4f5f7', minHeight: '100vh', fontFamily: '"Ubuntu", sans-serif' }}>
       <GameNav crumb="New game" />
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '44px 24px 70px' }}>
 
         {/* Hero row */}
         <div className="pm-intro-hero" style={{ display: 'flex', gap: 30, alignItems: 'flex-start' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 700, fontSize: 12, letterSpacing: '.16em', textTransform: 'uppercase', color: '#ec5a8f' }}>A realistic PM decision game</div>
-            <h1 style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 700, fontSize: 'clamp(34px,6vw,56px)', lineHeight: 1.02, letterSpacing: '.005em', textTransform: 'uppercase', margin: '12px 0 0', color: '#172b4d' }}>What Kind of Product Manager Are You?</h1>
-            <p style={{ fontSize: 16, lineHeight: 1.6, color: '#42526e', margin: '16px 0 0', maxWidth: '46ch' }}>
-              Think you can ship the product without burning out the team, blowing the roadmap, or losing your stakeholders&rsquo; trust? Five sprints. Fifteen tickets. No good options.
-            </p>
+            <div style={{ fontWeight: 700, fontSize: 12, letterSpacing: '.16em', textTransform: 'uppercase', color: '#d13b78' }}>A realistic PM decision game</div>
+            <h1 style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 700, fontSize: 'clamp(34px,6vw,56px)', lineHeight: 1.04, letterSpacing: '.005em', textTransform: 'uppercase', margin: '12px 0 0', color: '#172b4d' }}>What Kind of Product Manager Are You?</h1>
           </div>
-          {/* Tilted ticket badge */}
+        {/* Tilted ticket badge */}
           <div className="pm-intro-badge" style={{ flexShrink: 0, width: 168, background: '#fff', border: '1px solid #dfe1e6', borderRadius: 10, boxShadow: '0 6px 18px rgba(9,30,66,.12)', padding: '15px 16px', transform: 'rotate(3deg)' }}>
             <div style={{ fontSize: 11, color: '#6b778c', fontFamily: 'monospace' }}>DISC—001</div>
             <span style={{ display: 'inline-block', fontSize: 9, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#fff', background: '#6554c0', padding: '2px 7px', borderRadius: 3, marginTop: 8 }}>Discovery</span>
             <div style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 500, fontSize: 14, lineHeight: 1.32, marginTop: 9, color: '#172b4d' }}>The CEO has three product visions. You have room for one.</div>
-            <div style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 700, fontSize: 11, color: '#ec5a8f', marginTop: 10 }}>What do you do?</div>
+            <div style={{ fontFamily: '"Ubuntu", sans-serif', fontWeight: 700, fontSize: 11, color: '#ec5a8f', marginTop: 10 }}>What do you do?</div>
           </div>
         </div>
 
-        {/* How to play */}
-        <div style={{ background: '#fff', border: '1px solid #dfe1e6', borderRadius: 12, padding: '24px 26px', marginTop: 22 }}>
-          <h2 style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 13, letterSpacing: '.12em', textTransform: 'uppercase', color: '#6b778c', margin: '0 0 16px' }}>How to Play</h2>
-          <div className="pm-how-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px 26px' }}>
-            {[
-              ['The goal', 'You have 5 sprints (15 questions) to ship a product. Pay attention to scope creep, team morale, team trust, the code (technology), and product quality.'],
-              ['Tradeoffs', 'Every choice is a tradeoff. Pick a response and live with the consequence.'],
-              ['Slack interrupts', 'Urgent Slack messages will interrupt you — the CEO with a quick thought. Handle it.'],
-              ['Your PM style', 'Which answers you choose determines your PM style — not just how the launch went.'],
-            ].map(([title, text], i) => (
-              <div key={i} style={{ display: 'flex', gap: 11, fontSize: 14, lineHeight: 1.5, color: '#42526e' }}>
-                <span style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 15, color: '#ec5a8f', flexShrink: 0 }}>{i + 1}</span>
-                <span><strong style={{ fontFamily: '"Droid Sans", sans-serif' }}>{title}</strong> — {text}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Stats */}
-        <div style={{ background: '#fff', border: '1px solid #dfe1e6', borderRadius: 12, padding: '24px 26px', marginTop: 16 }}>
-          <h2 style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 13, letterSpacing: '.12em', textTransform: 'uppercase', color: '#6b778c', margin: '0 0 4px' }}>The 5 Stats — all start at 5 / 10</h2>
-          {STATS_CONFIG.map(({ key, label }) => {
-            const color = STAT_COLORS[key]
-            return (
-              <div key={key} style={{ display: 'grid', gridTemplateColumns: '108px 1fr', gap: 16, alignItems: 'center', padding: '11px 0', borderTop: '1px solid #ebecf0' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 15, textTransform: 'uppercase', letterSpacing: '.04em', color: '#172b4d' }}>
-                  <span style={{ width: 10, height: 10, borderRadius: 3, background: color, flexShrink: 0 }} />
-                  {label}
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <span style={{ fontSize: 13, color: '#6b778c', lineHeight: 1.45, fontFamily: '"Droid Sans", sans-serif' }}>{STAT_DESCS[key]}</span>
-                  <div style={{ width: 130, flexShrink: 0, display: 'flex', gap: 4 }}>
-                    {Array.from({ length: 10 }).map((_, j) => (
-                      <div key={j} style={{ height: 12, flex: 1, borderRadius: 3, background: j < 5 ? color : '#ebecf0' }} />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
+        {/* Instructions */}
+        <p style={{ fontSize: 21, lineHeight: 1.4, fontWeight: 500, color: '#172b4d', margin: '34px 0 0' }}>
+          The Goal: Ship <Goal color="#6554c0" end=".">on time</Goal>{' '}
+          Keep the team <Goal color="#00875a" end=".">motivated</Goal>{' '}
+          Keep stakeholders&rsquo; <Goal color="#0b75b0" end=".">trust</Goal>{' '}
+          Launch something <Goal color="#b26200">well built</Goal>{' '}
+          that people <Goal color="#d13b78" end=".">actually want</Goal>
+        </p>
+        <p style={body}>You have 5 sprints to get from discovery to launch. Your choices decide how it goes and what kind of PM you are.</p>
+        <p style={body}>Remember, every choice is a tradeoff. And watch out for urgent Slack messages.</p>
 
         {/* Start */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, marginTop: 30 }}>
-          <button
-            onClick={onStart}
-            className="pm-start-btn"
-            style={{ fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 19, letterSpacing: '.03em', textTransform: 'uppercase', background: '#ec5a8f', color: '#fff', border: 'none', borderRadius: 8, padding: '15px 40px', cursor: 'pointer', boxShadow: '0 4px 0 #c8407a' }}
-          >Start Sprint 1 · Discovery</button>
-          <p style={{ fontSize: 12.5, color: '#6b778c', margin: 0, fontFamily: '"Droid Sans", sans-serif' }}>15 tickets · Slack interrupts · find out your PM style</p>
-        </div>
+        <button
+          onClick={onStart}
+          className="pm-start-btn"
+          style={{ marginTop: 34, fontFamily: '"Oswald", sans-serif', fontWeight: 600, fontSize: 19, letterSpacing: '.03em', textTransform: 'uppercase', background: '#ec5a8f', color: '#fff', border: 'none', borderRadius: 8, padding: '15px 40px', cursor: 'pointer', boxShadow: '0 4px 0 #c8407a' }}
+        >Start Sprint 1</button>
       </div>
     </div>
   )
@@ -1222,6 +1197,11 @@ export default function RoadmapGameClient() {
   const [answers,   setAnswers]             = useState({})  // seqIdx -> { effects, consequence, index }
   const [sequence,  setSequence]            = useState([])
   const [pendingLegendary, setPendingLeg]   = useState(null)
+
+  // Every screen change starts at the top (otherwise the old scroll position carries over)
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [gameState, viewMode, activeIdx])
 
   // First stage that still has unresolved cards
   const currentStage = (() => {
@@ -1365,7 +1345,7 @@ export default function RoadmapGameClient() {
           dayLabel={`Sprint ${currentStage + 1} of 5`}
           onRestart={handleRestart}
         />
-        <div style={{ maxWidth: 980, margin: '0 auto', padding: '34px 24px 60px', display: 'grid', gridTemplateColumns: '1fr 260px', gap: 28, alignItems: 'start' }}>
+        <div className="pm-game-wrap" style={{ maxWidth: 980, margin: '0 auto', padding: '34px 24px 60px', display: 'grid', gridTemplateColumns: '1fr 260px', gap: 28, alignItems: 'start' }}>
           <JiraBoard
             stageIdx={currentStage}
             stageCards={currentStageCards}
