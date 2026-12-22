@@ -264,7 +264,7 @@ function IssueCard({ card, onChoice, chosen, onContinue, continueLabel }) {
                   {choice.label}
                 </div>
                 {!isOther && (
-                  <div className="pm-opt-desc" style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 400, fontStyle: 'italic', fontSize: 15.5, color: '#172b4d', lineHeight: 1.5, marginTop: 11 }}>{choice.desc}</div>
+                  <div className="pm-opt-desc" style={{ fontFamily: '"Droid Sans", sans-serif', fontWeight: 400, fontStyle: 'italic', fontSize: 16.5, color: '#172b4d', lineHeight: 1.5, marginTop: 11 }}>{choice.desc}</div>
                 )}
                 {!chosen && (
                   <span className="pm-opt-arrow" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%) translateX(-4px)', color: '#0065ff', fontSize: 17, opacity: 0, transition: 'opacity .15s, transform .15s', pointerEvents: 'none' }}>→</span>
